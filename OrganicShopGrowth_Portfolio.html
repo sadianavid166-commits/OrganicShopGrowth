@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OrganicShopGrowth — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --black:#0A0A0A;
+  --dark:#111111;
+  --card:#161616;
+  --orange:#FF6B00;
+  --orange2:#FF8C00;
+  --white:#FFFFFF;
+  --gray:#888888;
+  --light:#CCCCCC;
+  --border:#1E1E1E;
+}
+html{scroll-behavior:smooth;}
+body{font-family:'Outfit',sans-serif;background:var(--black);color:var(--white);overflow-x:hidden;}
+
+/* NOISE TEXTURE */
+body::before{content:'';position:fixed;top:0;left:0;width:100%;height:100%;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:0;opacity:0.4;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1.2rem 4rem;display:flex;justify-content:space-between;align-items:center;background:rgba(10,10,10,0.92);backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,107,0,0.15);}
+.nav-logo{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;color:var(--orange);letter-spacing:3px;}
+.nav-logo span{color:rgba(255,255,255,0.3);font-size:0.65rem;letter-spacing:3px;display:block;font-family:'Outfit',sans-serif;font-weight:300;text-transform:uppercase;margin-top:-4px;}
+.nav-links{display:flex;gap:2.5rem;list-style:none;}
+.nav-links a{color:rgba(255,255,255,0.5);text-decoration:none;font-size:0.78rem;letter-spacing:1.5px;text-transform:uppercase;transition:color 0.3s;}
+.nav-links a:hover{color:var(--orange);}
+.nav-cta{background:var(--orange);color:#fff;padding:0.6rem 1.5rem;border-radius:2px;text-decoration:none;font-size:0.75rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;transition:all 0.3s;}
+.nav-cta:hover{background:var(--orange2);transform:translateY(-1px);}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;padding:8rem 4rem 4rem;position:relative;overflow:hidden;}
+.hero-bg{position:absolute;top:0;right:0;width:55%;height:100%;background:linear-gradient(135deg,transparent 40%,rgba(255,107,0,0.03) 100%);pointer-events:none;}
+.hero-grid{position:absolute;top:0;left:0;right:0;bottom:0;background-image:linear-gradient(rgba(255,107,0,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,107,0,0.03) 1px,transparent 1px);background-size:60px 60px;pointer-events:none;}
+.hero-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.2fr 1fr;gap:6rem;align-items:center;position:relative;z-index:1;}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(255,107,0,0.1);border:1px solid rgba(255,107,0,0.3);color:var(--orange);font-size:0.7rem;letter-spacing:2px;text-transform:uppercase;padding:0.4rem 1rem;border-radius:20px;margin-bottom:1.5rem;}
+.hero-tag::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--orange);animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.3;}}
+.hero-name{font-family:'Bebas Neue',sans-serif;font-size:clamp(3.5rem,7vw,6rem);line-height:0.95;margin-bottom:1rem;letter-spacing:2px;}
+.hero-name .orange{color:var(--orange);}
+.hero-title{font-size:1rem;color:var(--gray);letter-spacing:1px;text-transform:uppercase;margin-bottom:2rem;font-weight:300;}
+.hero-desc{font-size:1rem;color:var(--light);line-height:1.85;margin-bottom:2.5rem;font-weight:300;max-width:500px;}
+.hero-desc strong{color:var(--orange);font-weight:500;}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:3rem;}
+.btn-orange{background:var(--orange);color:#fff;padding:0.9rem 2rem;border-radius:2px;text-decoration:none;font-weight:600;font-size:0.82rem;letter-spacing:1px;text-transform:uppercase;transition:all 0.3s;display:inline-flex;align-items:center;gap:0.5rem;}
+.btn-orange:hover{background:var(--orange2);transform:translateY(-2px);box-shadow:0 8px 30px rgba(255,107,0,0.3);}
+.btn-ghost{background:transparent;color:rgba(255,255,255,0.6);padding:0.9rem 2rem;border-radius:2px;text-decoration:none;font-weight:400;font-size:0.82rem;letter-spacing:1px;text-transform:uppercase;transition:all 0.3s;border:1px solid rgba(255,255,255,0.15);}
+.btn-ghost:hover{border-color:var(--orange);color:var(--orange);}
+.hero-stats{display:flex;gap:2.5rem;}
+.stat{text-align:left;}
+.stat-num{font-family:'Bebas Neue',sans-serif;font-size:2.5rem;color:var(--orange);line-height:1;letter-spacing:1px;}
+.stat-label{font-size:0.65rem;color:var(--gray);text-transform:uppercase;letter-spacing:1.5px;margin-top:2px;}
+
+.hero-right{display:flex;flex-direction:column;gap:1rem;}
+.info-card{background:var(--card);border:1px solid var(--border);border-left:2px solid var(--orange);padding:1.5rem;border-radius:2px;transition:all 0.3s;}
+.info-card:hover{border-color:var(--orange);background:#1A1A1A;}
+.info-label{font-size:0.65rem;letter-spacing:2px;text-transform:uppercase;color:var(--orange);margin-bottom:0.5rem;}
+.info-name{font-size:1.1rem;color:var(--white);font-weight:500;margin-bottom:0.2rem;}
+.info-role{font-size:0.8rem;color:var(--gray);font-weight:300;}
+.email-card{background:var(--orange);padding:1rem 1.5rem;border-radius:2px;text-align:center;}
+.email-card p{font-size:0.65rem;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.7);margin-bottom:0.3rem;}
+.email-card a{color:#fff;text-decoration:none;font-weight:600;font-size:0.9rem;}
+
+/* DIVIDER */
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--orange),transparent);margin:0;}
+
+/* SECTIONS */
+section{padding:7rem 4rem;}
+.section-inner{max-width:1200px;margin:0 auto;}
+.section-tag{display:flex;align-items:center;gap:12px;margin-bottom:1rem;}
+.section-tag::before{content:'';width:30px;height:2px;background:var(--orange);}
+.section-tag span{font-size:0.68rem;letter-spacing:3px;text-transform:uppercase;color:var(--orange);}
+.section-h{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,4vw,3.5rem);color:var(--white);line-height:1;margin-bottom:3rem;letter-spacing:2px;}
+.section-h .orange{color:var(--orange);}
+
+/* SERVICES */
+.services-bg{background:var(--dark);}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);}
+.service-card{background:var(--dark);padding:2.5rem;transition:all 0.3s;position:relative;overflow:hidden;}
+.service-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--orange);transform:scaleX(0);transition:transform 0.4s;transform-origin:left;}
+.service-card:hover::after{transform:scaleX(1);}
+.service-card:hover{background:#161616;}
+.svc-num{font-family:'Bebas Neue',sans-serif;font-size:4rem;color:rgba(255,107,0,0.1);line-height:1;margin-bottom:1.5rem;letter-spacing:2px;}
+.svc-title{color:var(--white);font-size:1rem;font-weight:600;margin-bottom:0.8rem;}
+.svc-desc{color:var(--gray);font-size:0.85rem;line-height:1.75;font-weight:300;}
+.svc-tags{display:flex;flex-wrap:wrap;gap:0.4rem;margin-top:1.2rem;}
+.svc-tag{background:rgba(255,107,0,0.08);border:1px solid rgba(255,107,0,0.2);color:rgba(255,107,0,0.8);font-size:0.65rem;padding:0.25rem 0.65rem;border-radius:20px;letter-spacing:0.5px;}
+
+/* RESULTS */
+.results-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:3rem;align-items:center;}
+.result-nums{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);}
+.result-num-card{background:var(--black);padding:2rem;text-align:center;}
+.rnum{font-family:'Bebas Neue',sans-serif;font-size:3rem;color:var(--orange);display:block;line-height:1;letter-spacing:2px;}
+.rlabel{font-size:0.65rem;color:var(--gray);text-transform:uppercase;letter-spacing:2px;display:block;margin-top:0.5rem;}
+.result-story h3{font-family:'Bebas Neue',sans-serif;font-size:2rem;color:var(--white);margin-bottom:1rem;letter-spacing:2px;}
+.result-story p{color:var(--gray);font-size:0.88rem;line-height:1.85;margin-bottom:1rem;font-weight:300;}
+.result-badge{display:inline-flex;align-items:center;gap:0.5rem;background:rgba(255,107,0,0.1);border:1px solid rgba(255,107,0,0.3);color:var(--orange);font-size:0.72rem;padding:0.4rem 1rem;border-radius:20px;letter-spacing:1px;text-transform:uppercase;}
+
+/* SKILLS */
+.skills-bg{background:var(--dark);}
+.skills-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;}
+.skill-col h4{font-size:0.78rem;letter-spacing:2px;text-transform:uppercase;color:var(--orange);margin-bottom:1.5rem;padding-bottom:0.8rem;border-bottom:1px solid var(--border);}
+.skill-item{display:flex;gap:12px;align-items:flex-start;margin-bottom:1rem;}
+.skill-dot{width:6px;height:6px;border-radius:50%;background:var(--orange);flex-shrink:0;margin-top:6px;}
+.skill-text{font-size:0.85rem;color:var(--gray);line-height:1.6;font-weight:300;}
+.skill-text strong{color:var(--light);font-weight:500;}
+.tools-row{display:flex;flex-wrap:wrap;gap:0.6rem;margin-top:1.5rem;}
+.tool-chip{background:rgba(255,107,0,0.08);border:1px solid rgba(255,107,0,0.2);color:rgba(255,107,0,0.8);font-size:0.75rem;padding:0.4rem 1rem;border-radius:20px;font-weight:500;}
+
+/* CLIENTS */
+.clients-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;}
+.client-card{background:var(--card);border:1px solid var(--border);border-left:2px solid var(--orange);padding:2rem;border-radius:2px;transition:all 0.3s;}
+.client-card:hover{border-color:var(--orange);background:#161616;}
+.client-logo{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;color:var(--orange);margin-bottom:0.3rem;letter-spacing:2px;}
+.client-url{font-size:0.72rem;color:var(--gray);margin-bottom:1.2rem;}
+.client-url a{color:rgba(255,107,0,0.6);text-decoration:none;transition:color 0.3s;}
+.client-url a:hover{color:var(--orange);}
+.client-desc{font-size:0.85rem;color:var(--gray);line-height:1.8;font-weight:300;}
+.client-tags{display:flex;flex-wrap:wrap;gap:0.4rem;margin-top:1.2rem;}
+.client-tag{background:rgba(255,107,0,0.08);border:1px solid rgba(255,107,0,0.15);color:rgba(255,107,0,0.7);font-size:0.65rem;padding:0.25rem 0.65rem;border-radius:20px;}
+
+/* EXPERIENCE */
+.exp-bg{background:var(--dark);}
+.exp-list{display:grid;gap:1px;background:var(--border);}
+.exp-card{background:var(--dark);padding:2rem 2.5rem;transition:all 0.3s;display:grid;grid-template-columns:1fr auto;gap:2rem;align-items:start;}
+.exp-card:hover{background:#161616;}
+.exp-co{font-size:0.72rem;color:var(--orange);font-weight:500;text-transform:uppercase;letter-spacing:1px;margin-bottom:0.3rem;}
+.exp-role{color:var(--white);font-weight:500;font-size:1rem;margin-bottom:0.5rem;}
+.exp-desc{color:var(--gray);font-size:0.82rem;line-height:1.7;font-weight:300;}
+.exp-period{font-size:0.75rem;color:var(--gray);text-align:right;white-space:nowrap;}
+
+/* CONTACT */
+.contact-box{background:var(--dark);border:1px solid var(--border);border-top:3px solid var(--orange);padding:5rem;text-align:center;position:relative;overflow:hidden;}
+.contact-box::before{content:'CONTACT';position:absolute;top:-1rem;right:2rem;font-family:'Bebas Neue',sans-serif;font-size:8rem;color:rgba(255,107,0,0.03);letter-spacing:5px;pointer-events:none;}
+.contact-box h3{font-family:'Bebas Neue',sans-serif;font-size:3rem;color:var(--white);margin-bottom:1rem;letter-spacing:3px;}
+.contact-box p{color:var(--gray);font-size:0.9rem;line-height:1.85;margin-bottom:3rem;max-width:550px;margin-left:auto;margin-right:auto;font-weight:300;}
+.contact-links{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;}
+.clink-orange{background:var(--orange);color:#fff;padding:0.9rem 2rem;border-radius:2px;text-decoration:none;font-size:0.8rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;transition:all 0.3s;}
+.clink-orange:hover{background:var(--orange2);transform:translateY(-2px);}
+.clink-out{background:transparent;color:rgba(255,255,255,0.5);padding:0.9rem 2rem;border-radius:2px;text-decoration:none;font-size:0.8rem;font-weight:400;letter-spacing:1px;text-transform:uppercase;transition:all 0.3s;border:1px solid rgba(255,255,255,0.1);}
+.clink-out:hover{border-color:var(--orange);color:var(--orange);}
+
+/* FOOTER */
+footer{background:#050505;padding:2rem 4rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;border-top:1px solid var(--border);}
+footer p{color:rgba(255,255,255,0.2);font-size:0.72rem;}
+footer p span{color:var(--orange);}
+.footer-links{display:flex;gap:2rem;}
+.footer-links a{color:rgba(255,255,255,0.2);font-size:0.7rem;text-decoration:none;letter-spacing:1px;text-transform:uppercase;transition:color 0.3s;}
+.footer-links a:hover{color:var(--orange);}
+
+/* ANIMATE */
+.fade-up{opacity:0;transform:translateY(30px);animation:fadeUp 0.8s ease forwards;}
+@keyframes fadeUp{to{opacity:1;transform:translateY(0);}}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  nav{padding:1rem 1.5rem;}
+  .nav-links{display:none;}
+  .hero{padding:6rem 1.5rem 3rem;}
+  .hero-inner{grid-template-columns:1fr;}
+  section{padding:5rem 1.5rem;}
+  .services-grid{grid-template-columns:1fr;}
+  .results-grid{grid-template-columns:1fr;}
+  .skills-grid{grid-template-columns:1fr;}
+  .clients-grid{grid-template-columns:1fr;}
+  .contact-box{padding:3rem 1.5rem;}
+  footer{padding:2rem 1.5rem;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">OrganicShopGrowth<span>TikTok Shop · Amazon · E-Commerce</span></div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#results">Results</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#clients">Clients</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="mailto:sadianavid166@gmail.com" class="nav-cta">Hire Me</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-bg"></div>
+  <div class="hero-inner">
+    <div class="fade-up">
+      <div class="hero-tag">Available for New Projects</div>
+      <h1 class="hero-name">Sadia<br><span class="orange">Navid</span></h1>
+      <p class="hero-title">TikTok Shop & Amazon Growth Specialist · US & UK</p>
+      <p class="hero-desc">I don't just manage shops. I build <strong>revenue systems</strong> that turn overlooked brands into market leaders — organically, without a single dollar in paid ads.</p>
+      <div class="hero-btns">
+        <a href="mailto:sadianavid166@gmail.com" class="btn-orange">Work With Me</a>
+        <a href="#services" class="btn-ghost">View Services</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-num">£500+</span><span class="stat-label">Organic GMV</span></div>
+        <div class="stat"><span class="stat-num">3+</span><span class="stat-label">Years Exp</span></div>
+        <div class="stat"><span class="stat-num">US·UK</span><span class="stat-label">Markets</span></div>
+        <div class="stat"><span class="stat-num">£0</span><span class="stat-label">Ad Spend</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="info-card" style="margin-bottom:12px;">
+        <div class="info-label">CEO & Founder</div>
+        <div class="info-name">Sadia Navid</div>
+        <div class="info-role">TikTok Shop · Amazon FBA · E-Commerce Strategist</div>
+      </div>
+      <div class="info-card" style="margin-bottom:12px;">
+        <div class="info-label">Strategic Partner</div>
+        <div class="info-name">Batool Tahir</div>
+        <div class="info-role">Social Commerce & Organic Growth Specialist · NYC</div>
+      </div>
+      <div class="email-card">
+        <p>Direct Email</p>
+        <a href="mailto:sadianavid166@gmail.com">sadianavid166@gmail.com</a>
+      </div>
+      <div style="display:flex;gap:10px;justify-content:center;margin-top:10px;flex-wrap:wrap;">
+        <a href="https://www.linkedin.com/in/organicshopgrowth/" target="_blank" style="background:#0A66C2;color:#fff;padding:8px 16px;border-radius:2px;font-size:12px;text-decoration:none;font-weight:500;letter-spacing:0.5px;">LinkedIn</a>
+        <a href="https://www.facebook.com/Amazonee166/" target="_blank" style="background:#1877F2;color:#fff;padding:8px 16px;border-radius:2px;font-size:12px;text-decoration:none;font-weight:500;letter-spacing:0.5px;">Facebook</a>
+        <a href="https://www.instagram.com/organicshopgrowth/" target="_blank" style="background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);color:#fff;padding:8px 16px;border-radius:2px;font-size:12px;text-decoration:none;font-weight:500;letter-spacing:0.5px;">Instagram</a>
+        <a href="https://upwork.com/freelancers/~01ba6ff1959a748852" target="_blank" style="background:#6FDA44;color:#fff;padding:8px 16px;border-radius:2px;font-size:12px;text-decoration:none;font-weight:500;letter-spacing:0.5px;">Upwork</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SERVICES -->
+<section class="services-bg" id="services">
+  <div class="section-inner">
+    <div class="section-tag"><span>What I Do</span></div>
+    <h2 class="section-h">Services That <span class="orange">Actually</span> Convert</h2>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="svc-num">01</div>
+        <h3 class="svc-title">TikTok Shop Setup</h3>
+        <p class="svc-desc">Full account creation, business verification, payment setup & storefront configuration from scratch — done in 7 days.</p>
+        <div class="svc-tags"><span class="svc-tag">Account Setup</span><span class="svc-tag">Verification</span><span class="svc-tag">Configuration</span></div>
+      </div>
+      <div class="service-card">
+        <div class="svc-num">02</div>
+        <h3 class="svc-title">SEO Product Listings</h3>
+        <p class="svc-desc">Keyword-optimized titles, descriptions & bullet points using real TikTok search data. Your products get found — and convert.</p>
+        <div class="svc-tags"><span class="svc-tag">Keywords</span><span class="svc-tag">Copywriting</span><span class="svc-tag">Ranking</span></div>
+      </div>
+      <div class="service-card">
+        <div class="svc-num">03</div>
+        <h3 class="svc-title">Affiliate Creator Outreach</h3>
+        <p class="svc-desc">Identifying & recruiting TikTok creators in your niche to promote your products on commission. Sales without ad spend.</p>
+        <div class="svc-tags"><span class="svc-tag">Creator Network</span><span class="svc-tag">Commission</span><span class="svc-tag">Zero Ads</span></div>
+      </div>
+      <div class="service-card">
+        <div class="svc-num">04</div>
+        <h3 class="svc-title">Amazon FBA Management</h3>
+        <p class="svc-desc">Full Amazon operations — Wholesale & Private Label. Product hunting, supplier sourcing, listing creation, PPC campaigns.</p>
+        <div class="svc-tags"><span class="svc-tag">Wholesale</span><span class="svc-tag">Private Label</span><span class="svc-tag">PPC</span></div>
+      </div>
+      <div class="service-card">
+        <div class="svc-num">05</div>
+        <h3 class="svc-title">Platform Integrations</h3>
+        <p class="svc-desc">Connecting TikTok Shop with Amazon MCF & Shopify. Tools: Silk, WebBee, AfterShip. Seamless multi-channel order flow.</p>
+        <div class="svc-tags"><span class="svc-tag">Silk</span><span class="svc-tag">WebBee</span><span class="svc-tag">AfterShip</span></div>
+      </div>
+      <div class="service-card">
+        <div class="svc-num">06</div>
+        <h3 class="svc-title">Analytics & Growth Strategy</h3>
+        <p class="svc-desc">Weekly performance reports — GMV, orders, conversions, affiliate metrics. Clear data, clear next steps, consistent growth.</p>
+        <div class="svc-tags"><span class="svc-tag">Reporting</span><span class="svc-tag">Metrics</span><span class="svc-tag">Scaling</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- RESULTS -->
+<section id="results">
+  <div class="section-inner">
+    <div class="section-tag"><span>Proven Results</span></div>
+    <h2 class="section-h">Real Numbers. <span class="orange">Not Theory.</span></h2>
+    <div class="results-grid">
+      <div class="result-nums">
+        <div class="result-num-card"><span class="rnum">£500+</span><span class="rlabel">Current GMV</span></div>
+        <div class="result-num-card"><span class="rnum">28</span><span class="rlabel">Days Only</span></div>
+        <div class="result-num-card"><span class="rnum">26+</span><span class="rlabel">Orders</span></div>
+        <div class="result-num-card"><span class="rnum">£0</span><span class="rlabel">Ad Spend</span></div>
+      </div>
+      <div class="result-story">
+        <h3>Live Shop. Real Numbers.</h3>
+        <p>Brand new TikTok Shop. Zero followers. Zero audience. Zero ad budget. Using only SEO-optimized listings and strategic affiliate creator outreach — £500+ GMV in just 28 days.</p>
+        <p>This is our current active shop — not a past case study. The numbers keep growing every week.</p>
+        <div class="result-badge">✦ 100% Organic · Zero Ad Spend · Live Results</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SKILLS -->
+<section class="skills-bg" id="skills">
+  <div class="section-inner">
+    <div class="section-tag"><span>Technical Expertise</span></div>
+    <h2 class="section-h">Deep Skills. <span class="orange">Real Execution.</span></h2>
+    <div class="skills-grid">
+      <div>
+        <h4>Technical Skills</h4>
+        <div class="skill-item"><div class="skill-dot"></div><div class="skill-text"><strong>TikTok Shop Setup:</strong> End-to-end account creation, product listing & storefront configuration.</div></div>
+        <div class="skill-item"><div class="skill-dot"></div><div class="skill-text"><strong>Platform Integrations:</strong> TikTok Shop + Amazon MCF + Shopify seamless connection.</div></div>
+        <div class="skill-item"><div class="skill-dot"></div><div class="skill-text"><strong>Customer Service & Compliance:</strong> Disputes, buyer inquiries, platform compliance management.</div></div>
+        <div class="skill-item"><div class="skill-dot"></div><div class="skill-text"><strong>Amazon FBA:</strong> Wholesale & Private Label — A to Z operations management.</div></div>
+        <div style="margin-top:1.5rem;">
+          <div style="font-size:0.68rem;letter-spacing:2px;text-transform:uppercase;color:var(--orange);margin-bottom:0.8rem;">Tools</div>
+          <div class="tools-row">
+            <span class="tool-chip">Silk</span><span class="tool-chip">WebBee</span><span class="tool-chip">AfterShip</span><span class="tool-chip">Amazon MCF</span><span class="tool-chip">TikTok Seller Center</span><span class="tool-chip">Shopify</span>
+          </div>
+        </div>
+      </div>
+      <div>
+        <h4>Operational Skills</h4>
+        <div class="skill-item"><div class="skill-dot"></div><div class="skill-text"><strong>Inventory Sync:</strong> Multi-channel inventory & shipping configuration across platforms.</div></div>
+        <div class="skill-item"><div class="skill-dot"></div><div class="skill-text"><strong>Order Monitoring:</strong> Tracking order flow across TikTok Shop, Amazon & Shopify simultaneously.</div></div>
+        <div class="skill-item"><div class="skill-dot"></div><div class="skill-text"><strong>Documentation:</strong> Detailed store setup SOPs & configurations for every client account.</div></div>
+        <div class="skill-item"><div class="skill-dot"></div><div class="skill-text"><strong>Brand & Supplier Outreach:</strong> Distributor applications, brand approvals & wholesale account setup.</div></div>
+        <div class="skill-item"><div class="skill-dot"></div><div class="skill-text"><strong>PPC Campaign Management:</strong> Amazon PPC setup, keyword optimization & ranking strategy.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CLIENTS -->
+<section id="clients">
+  <div class="section-inner">
+    <div class="section-tag"><span>Client Partnerships</span></div>
+    <h2 class="section-h">Trusted By <span class="orange">Real Brands.</span></h2>
+    <div class="clients-grid">
+      <div class="client-card">
+        <div class="client-logo">Global Mart Wholesale</div>
+        <div class="client-url"><a href="https://globalmartwholesale.com/" target="_blank">globalmartwholesale.com ↗</a></div>
+        <div class="client-desc">Amazon distributor partnership — brand outreach, multi-store management & wholesale operations across multiple US LLCs including CartSure LLC, Tanger USA & Evalue LLC.</div>
+        <div class="client-tags"><span class="client-tag">Amazon Wholesale</span><span class="client-tag">Brand Outreach</span><span class="client-tag">Multi-Store</span><span class="client-tag">USA</span></div>
+      </div>
+      <div class="client-card">
+        <div class="client-logo">MAIJ Corp</div>
+        <div class="client-url"><a href="https://maijcorp.com/" target="_blank">maijcorp.com ↗</a></div>
+        <div class="client-desc">Multi-store Amazon management — full store operations, account health, listing optimization & performance reporting across their entire Amazon portfolio.</div>
+        <div class="client-tags"><span class="client-tag">Amazon Management</span><span class="client-tag">Multi-Store</span><span class="client-tag">Account Health</span><span class="client-tag">Brand Management</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- EXPERIENCE -->
+<section class="exp-bg">
+  <div class="section-inner">
+    <div class="section-tag"><span>Experience</span></div>
+    <h2 class="section-h">Built From <span class="orange">Real Work.</span></h2>
+    <div class="exp-list">
+      <div class="exp-card">
+        <div>
+          <div class="exp-co">OrganicShopGrowth · Remote — USA & UK</div>
+          <div class="exp-role">TikTok Shop Specialist & Strategic Partner</div>
+          <div class="exp-desc">TikTok Shop setup, SEO listings, affiliate creator outreach & organic GMV growth. £500+ GMV in 28 days — zero ad spend.</div>
+        </div>
+        <div class="exp-period">2024 – Present</div>
+      </div>
+      <div class="exp-card">
+        <div>
+          <div class="exp-co">Global Ecom Solutions · UK Remote</div>
+          <div class="exp-role">Senior Employee — Amazon Wholesale</div>
+          <div class="exp-desc">Managed 5 active US-based LLCs. Distributor applications, brand approvals, supplier communication end-to-end.</div>
+        </div>
+        <div class="exp-period">May 2025 – Present</div>
+      </div>
+      <div class="exp-card">
+        <div>
+          <div class="exp-co">PAFKO LIMITED LTD · USA Remote</div>
+          <div class="exp-role">Team Lead Manager — Amazon Private Label</div>
+          <div class="exp-desc">Full Amazon PL operations A-Z — product hunting, supplier sourcing, listing creation, PPC campaigns & performance management.</div>
+        </div>
+        <div class="exp-period">Mar 2025 – Present</div>
+      </div>
+      <div class="exp-card">
+        <div>
+          <div class="exp-co">Enablers · Pakistan Remote</div>
+          <div class="exp-role">Online Marketing Intern — Amazon FBA</div>
+          <div class="exp-desc">Amazon Wholesale FBA model — brand approvals, product research & complete wholesale sourcing cycle A-Z.</div>
+        </div>
+        <div class="exp-period">Jan 2022 – Jul 2022</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="contact-box">
+      <h3>Ready To Scale Your Brand?</h3>
+      <p>Whether you're launching on TikTok Shop, scaling on Amazon FBA, or need a full e-commerce growth partner — OrganicShopGrowth delivers results. No paid ads. Just strategy, systems & revenue.</p>
+      <div class="contact-links">
+        <a href="mailto:sadianavid166@gmail.com" class="clink-orange">Email Me</a>
+        <a href="https://www.linkedin.com/in/organicshopgrowth/" class="clink-out" target="_blank">LinkedIn</a>
+        <a href="https://www.facebook.com/Amazonee166/" class="clink-out" target="_blank">Facebook</a>
+        <a href="https://www.instagram.com/organicshopgrowth/" class="clink-out" target="_blank">Instagram</a>
+        <a href="https://upwork.com/freelancers/~01ba6ff1959a748852" class="clink-out" target="_blank">Upwork</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 <span>OrganicShopGrowth</span> · TikTok Shop & Amazon Specialist · USA & UK</p>
+  <div class="footer-links">
+    <a href="mailto:sadianavid166@gmail.com">Email</a>
+    <a href="https://www.linkedin.com/in/organicshopgrowth/" target="_blank">LinkedIn</a>
+    <a href="https://www.facebook.com/Amazonee166/" target="_blank">Facebook</a>
+    <a href="https://www.instagram.com/organicshopgrowth/" target="_blank">Instagram</a>
+    <a href="https://upwork.com/freelancers/~01ba6ff1959a748852" target="_blank">Upwork</a>
+  </div>
+</footer>
+
+</body>
+</html>
